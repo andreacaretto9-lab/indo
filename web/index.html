@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Club Manager Boost</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: pratico, da spogliatoio, zero fronzoli
+   IDEA: il foglio di allenamento del giorno appeso in reception
+   PICTURE: la lista stessa, con la barra di avanzamento come round da chiudere
+   COLOUR/TYPE: nero + giallo Brooklyn, bianco; Barlow Condensed per titoli, Barlow per testo
+   LAYOUT: colonna unica larga max 860px, sezioni per priorità */
+:root{color-scheme:light dark;--bg:light-dark(#f4f2ec,#111);--card:light-dark(#fff,#1c1c1c);--ink:light-dark(#151515,#f1f1f1);--mut:light-dark(#5d5d5d,#a8a8a8);--line:light-dark(#e2ded3,#2e2e2e);--y:#ffc21a;--yk:#151515;--ok:light-dark(#127a3d,#5fd18c);--warn:light-dark(#b3261e,#ff8a80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;line-height:1.05;margin:0;text-wrap:balance}
+button,textarea,a.btn{font:inherit}
+:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{background:#151515;color:#fff;padding:22px max(4vw,16px) 18px}
+.top .in{max-width:860px;margin:0 auto}
+.brand{font:600 14px Barlow;color:var(--y);margin-bottom:6px}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;justify-content:space-between}
+.top h1{font-size:clamp(32px,6vw,48px);font-weight:800}
+.day{display:flex;align-items:center;gap:6px}
+.day button{background:#2a2a2a;color:#fff;border:0;border-radius:8px;width:44px;height:44px;font-size:20px;cursor:pointer}
+.day span{font-weight:600;min-width:150px;text-align:center}
+.prog{margin-top:16px}
+.bar{height:14px;background:#2d2d2d;border-radius:7px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--y);transition:width .4s}
+.pl{display:flex;justify-content:space-between;font-size:14px;color:#cfcfcf;margin-top:6px}
+.pl b{color:var(--y);font:800 22px "Barlow Condensed"}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.chips a{color:#fff;text-decoration:none;background:#262626;border-radius:20px;padding:6px 12px;font-size:14px}
+.chips a b{color:var(--y)}
+</style>
+<style>
+main{max-width:860px;margin:0 auto;padding:20px max(4vw,16px) 60px}
+.note{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--y);border-radius:10px;padding:12px 14px;font-size:15px;color:var(--mut);margin-bottom:18px}
+.sec{margin:28px 0 10px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;scroll-margin-top:12px}
+.sec h2{font-size:30px;font-weight:800}
+.sec .n{font-weight:600;color:var(--mut)}
+.sec p{flex-basis:100%;margin:2px 0 0;color:var(--mut);font-size:15px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:10px 0}
+.card.done{opacity:.62}
+.card.done h3{text-decoration:line-through}
+.ch{display:flex;gap:12px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}
+.ch h3{font-size:24px;font-weight:600}
+.tag{display:inline-block;font-size:13px;font-weight:600;background:var(--y);color:var(--yk);border-radius:6px;padding:2px 8px;margin:4px 6px 0 0}
+.tag.r{background:var(--warn);color:#fff}
+.meta{font-size:14px;color:var(--mut);margin-top:4px}
+.ctx{margin:10px 0;font-size:15px}
+textarea{width:100%;border:1px solid var(--line);border-radius:8px;background:light-dark(#fbfaf6,#151515);color:var(--ink);padding:10px;font-size:16px;line-height:1.45;resize:vertical}
+.msg{min-height:110px}
+.act{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--ink);text-decoration:none;font-weight:600;cursor:pointer}
+.btn.wa{background:#1f8f4e;border-color:#1f8f4e;color:#fff}
+.btn.fx{background:var(--y);border-color:var(--y);color:var(--yk)}
+.btn.on{background:var(--ok);border-color:var(--ok);color:#fff}
+.es{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}
+.es button{min-height:36px;padding:0 12px;border-radius:18px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;font-size:14px}
+.es button.sel{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.lab{font-size:13px;font-weight:600;color:var(--mut);margin-top:8px}
+.stamp{font-size:13px;color:var(--ok);font-weight:600}
+details.more summary{cursor:pointer;font-weight:600;padding:10px 0;color:var(--mut)}
+.empty{padding:40px 0;text-align:center;color:var(--mut)}
+.rep table{width:100%;border-collapse:collapse;background:var(--card);border-radius:10px;overflow:hidden}
+.rep th,.rep td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left}
+.rep td.num,.rep th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:#151515;color:#fff;padding:10px 16px;border-radius:8px;font-size:14px;opacity:0;transition:opacity .25s;pointer-events:none}
+.toast.show{opacity:1}
+</style><style>
+.tabs{display:flex;gap:6px;margin-top:14px}
+.tabs button{background:#262626;color:#fff;border:0;border-radius:20px;padding:8px 14px;font:600 14px Barlow;cursor:pointer;min-height:36px}
+.tabs button.sel{background:var(--y);color:var(--yk)}
+.ric{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:6px 0 4px}
+.ric input[type=date]{min-height:36px;border:1px solid var(--line);border-radius:8px;background:light-dark(#fbfaf6,#151515);color:var(--ink);padding:0 8px;font:inherit}
+.ric button{min-height:36px;padding:0 12px;border-radius:18px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;font-size:14px}
+.ctx ul{margin:0;padding-left:18px}
+.ctx li{margin:2px 0}
+.card.agente{border-left:6px solid #1f8f4e}
+.login{max-width:420px;margin:60px auto;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px}
+.login input{width:100%;min-height:44px;border:1px solid var(--line);border-radius:8px;padding:0 10px;font:inherit;margin:10px 0;background:light-dark(#fbfaf6,#151515);color:var(--ink)}
+.cal h3{font-size:22px;margin:22px 0 6px}
+.cal .riga{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:6px 0}
+.ai{font-size:12px;font-weight:600;color:var(--mut);margin-left:6px}
+.out{background:transparent;border:0;color:#cfcfcf;font:inherit;text-decoration:underline;cursor:pointer;padding:0}
+</style>
+<header class="top"><div class="in">
+  <div class="brand">Brooklyn Fitboxing Brescia · Club Manager Boost</div>
+  <div class="row">
+    <h1 id="titolo">Le task di oggi</h1>
+    <div class="day" id="daybox"><button id="prev" aria-label="Giorno precedente">‹</button><span id="dlabel">—</span><button id="next" aria-label="Giorno successivo">›</button></div>
+  </div>
+  <div class="prog" id="progbox"><div class="bar"><i id="barfill"></i></div>
+  <div class="pl"><span id="ptext">Caricamento…</span><span><b id="pcount">0/0</b></span></div></div>
+  <nav class="tabs" id="tabs" hidden><button data-v="task" class="sel">Task</button><button data-v="cal">Calendario richiami</button><button class="out" id="esci">Esci</button></nav>
+  <nav class="chips" id="chips"></nav>
+</div></header>
+<main>
+  <div class="note" id="note" hidden><b>WhatsApp</b> apre la chat con il messaggio già scritto (puoi modificarlo). Quando l'hai inviato premi <b>Fatto</b>: la sera Boost scrive sulla scheda MyH4C che il messaggio è partito, con esito e commento. Se scrivi nel commento <i>"la richiamo giovedì"</i> la data va da sola in calendario e giovedì la persona ricompare tra le task.</div>
+  <div id="proposte"></div>
+  <div id="list"><div class="empty">Caricamento…</div></div>
+  <section class="rep" id="rep"></section>
+</main>
+<div class="toast" id="toast" role="status"></div>
+
+<script type="module">
+// ---- da compilare dopo aver creato il progetto Supabase (la anon key è pubblica per natura: i dati li protegge RLS)
+const SUPABASE_URL = '';
+const SUPABASE_ANON_KEY = '';
+const RICHIAMO_DEFAULT_GIORNI = 2;
+
+import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+import { trovaRichiamo } from './richiami.js';
+
+const SEZ = [
+  {k:'prova', t:'Prove di domani', d:'Conferma la prova a chi viene domani: orario, indirizzo, cosa portare.'},
+  {k:'richiamo', t:'Richiami in calendario', d:'Persone che avevi deciso di ricontattare oggi.'},
+  {k:'followup', t:'Follow-up prove', d:'Chi ha fatto la prova e non si è ancora iscritto.'},
+  {k:'pagamento', t:'Pagamenti non andati a buon fine', d:'Rinnovi non riusciti questo mese.'},
+  {k:'carrello', t:'Carrelli abbandonati', d:'Acquisti iniziati e non conclusi: soldi quasi in cassa.'},
+  {k:'client', t:'Client con 2 lezioni o meno', d:'Hanno quasi finito il pacchetto: è il momento di proporre il passo successivo.'},
+  {k:'webofferta', t:'Web offer non prenotate', d:'Hanno comprato la prova ma non l\'hanno ancora prenotata.'},
+  {k:'inattivo', t:'Inattivi da 16 a 30 giorni', d:'Il momento giusto per riportarli al sacco, prima che perdano l\'abitudine.'}
+];
+const NOME_SEZ = Object.fromEntries(SEZ.map(s => [s.k, s.t]));
+const ESITI = ['Risposto', 'Iscritto / sistemato', 'Non risponde', 'Non interessato', 'Richiamare'];
+const GG = ['domenica','lunedì','martedì','mercoledì','giovedì','venerdì','sabato'];
+const MM = ['gen','feb','mar','apr','mag','giu','lug','ago','set','ott','nov','dic'];
+
+const $ = s => document.querySelector(s);
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad = n => String(n).padStart(2, '0');
+const iso = d => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+const daIso = s => { const [a, m, g] = String(s).slice(0, 10).split('-').map(Number); return new Date(a, m - 1, g); };
+const etichetta = d => GG[d.getDay()] + ' ' + d.getDate() + ' ' + MM[d.getMonth()];
+const ora = s => { if (!s) return ''; const d = new Date(s); return isNaN(d) ? '' : pad(d.getHours()) + ':' + pad(d.getMinutes()); };
+const toast = t => { const e = $('#toast'); e.textContent = t; e.classList.add('show'); clearTimeout(toast.h); toast.h = setTimeout(() => e.classList.remove('show'), 2200); };
+const waLink = (tel, msg) => { let d = String(tel || '').replace(/\D/g, ''); if (d.length === 10) d = '39' + d; return 'https://wa.me/' + d + '?text=' + encodeURIComponent(msg || ''); };
+const scheda = t => t.pid ? 'https://myh4c.brooklynfitzone.com/#/fitboxers/' + encodeURIComponent(t.pid) : '';
+
+let sb = null, day = new Date(), tasks = [], proposte = [], vista = 'task';
+
+// ---------------------------------------------------------------- card task
+function card(t) {
+  const done = !!t.fatto;
+  const link = scheda(t);
+  const righe = String(t.contesto || '').split('\n').filter(x => x.trim());
+  const ric = t.richiamo ? daIso(t.richiamo) : null;
+  return `<article class="card${done ? ' done' : ''}" data-id="${esc(t.id)}">
+  <div class="ch"><div><h3>${esc(t.nome)}</h3>
+   <div>${(t.tag || []).map(x => `<span class="tag${/ritardo|scade|non contattare/i.test(x) ? ' r' : ''}">${esc(x)}</span>`).join('')}</div>
+   <div class="meta">${esc(t.tel)}${t.email ? ' · ' + esc(t.email) : ''}</div></div>
+   ${done ? `<span class="stamp">Inviato alle ${esc(ora(t.fatto_alle))}</span>` : ''}</div>
+  <div class="ctx">${righe.length > 1 ? '<ul>' + righe.map(r => `<li>${esc(r)}</li>`).join('') + '</ul>' : esc(righe[0] || '')}</div>
+  <div class="lab">Messaggio (modificabile)${t.fonte_msg === 'ai' ? '<span class="ai">scritto leggendo lo storico</span>' : ''}</div>
+  <textarea class="msg" data-f="msg" aria-label="Messaggio per ${esc(t.nome)}">${esc(t.msg)}</textarea>
+  <div class="act">
+   <a class="btn wa" target="_blank" rel="noopener" href="${esc(waLink(t.tel, t.msg))}">WhatsApp</a>
+   <button class="btn" data-a="copy">Copia testo</button>
+   ${link ? `<a class="btn" target="_blank" rel="noopener" href="${esc(link)}">Scheda MyH4C</a>` : ''}
+   <button class="btn ${done ? 'on' : 'fx'}" data-a="done">${done ? 'Inviato ✓' : 'Fatto (inviato)'}</button>
+  </div>
+  <div class="lab">Esito</div>
+  <div class="es">${ESITI.map(e => `<button data-a="esito" data-v="${esc(e)}" class="${t.esito === e ? 'sel' : ''}">${esc(e)}</button>`).join('')}</div>
+  <div class="lab">Commento per la scheda MyH4C</div>
+  <textarea data-f="commento" rows="2" placeholder="Es. ne parla con le amiche, la richiamo giovedì" aria-label="Commento su ${esc(t.nome)}">${esc(t.commento)}</textarea>
+  <div class="lab">Richiamare il</div>
+  <div class="ric"><input type="date" data-f="richiamo" value="${esc(t.richiamo || '')}" aria-label="Data di richiamo per ${esc(t.nome)}">
+   <button data-a="ric" data-v="1">Domani</button><button data-a="ric" data-v="2">+2 gg</button><button data-a="ric" data-v="7">+7 gg</button><button data-a="ric" data-v="0">Nessuno</button></div>
+  ${ric ? `<div class="meta">In calendario: ricompare tra le task di ${esc(etichetta(ric))}.</div>` : ''}
+  ${t.sync ? `<div class="meta">Riportato su MyH4C alle ${esc(ora(t.sync))}</div>` : ''}
+  ${t.sync_errore && !t.sync ? `<div class="meta" style="color:var(--warn)">Non riportato su MyH4C: ${esc(t.sync_errore)}</div>` : ''}
+ </article>`;
+}
+
+function cardProposta(p) {
+  return `<article class="card agente" data-pid="${esc(p.id)}">
+  <div class="ch"><div><h3>${esc(p.nome)}</h3><div class="meta">Chat WhatsApp del ${esc(etichetta(daIso(p.giorno)))} · ${esc(p.motivo)}</div></div></div>
+  <div class="lab">Commento proposto per la scheda MyH4C</div>
+  <textarea data-pf="testo" rows="2">${esc(p.testo)}</textarea>
+  <div class="meta">${p.esito ? 'Esito: ' + esc(p.esito) + '. ' : ''}${p.richiamo ? 'Richiamo: ' + esc(etichetta(daIso(p.richiamo))) + '.' : ''}</div>
+  <div class="act"><button class="btn fx" data-a="approva">Approva</button><button class="btn" data-a="rifiuta">Rifiuta</button></div>
+ </article>`;
+}
+
+// ---------------------------------------------------------------- render
+function render() {
+  $('#daybox').hidden = vista !== 'task'; $('#progbox').hidden = vista !== 'task'; $('#note').hidden = vista !== 'task';
+  $('#titolo').textContent = vista === 'task' ? 'Le task di oggi' : 'Calendario richiami';
+  if (vista === 'cal') return;
+  $('#dlabel').textContent = etichetta(day);
+  const tot = tasks.length, ok = tasks.filter(t => t.fatto).length;
+  $('#pcount').textContent = ok + '/' + tot;
+  $('#barfill').style.width = tot ? Math.round(ok / tot * 100) + '%' : '0';
+  $('#ptext').textContent = tot ? (tot - ok) + ' task da chiudere' : 'Nessuna task per questo giorno';
+  $('#proposte').innerHTML = proposte.length ? `<div class="sec"><h2>Da WhatsApp: commenti da confermare</h2><span class="n">${proposte.length}</span>
+    <p>L'agente serale ha letto le chat e propone questi commenti perché nello storico mancano. Approva, correggi o rifiuta: quelli approvati vanno su MyH4C stasera.</p></div>` + proposte.map(cardProposta).join('') : '';
+  if (!tot) { $('#list').innerHTML = '<div class="empty">Nessuna task per questo giorno. La lista arriva ogni mattina alle 7.</div>'; $('#chips').innerHTML = ''; $('#rep').innerHTML = ''; return; }
+  const by = k => tasks.filter(t => t.sez === k).sort((a, b) => (a.ordine || 0) - (b.ordine || 0));
+  $('#chips').innerHTML = SEZ.map(s => { const a = by(s.k); if (!a.length) return ''; return `<a href="#s-${s.k}">${esc(s.t)} <b>${a.filter(t => t.fatto).length}/${a.length}</b></a>`; }).join('');
+  $('#list').innerHTML = SEZ.map(s => { const a = by(s.k); if (!a.length) return '';
+    return `<div class="sec" id="s-${s.k}"><h2>${esc(s.t)}</h2><span class="n">${a.length}</span><p>${esc(s.d)}</p></div>` + a.map(card).join(''); }).join('');
+  $('#rep').innerHTML = `<div class="sec"><h2>Resoconto del giorno</h2></div>
+  <table><thead><tr><th>Tipo</th><th class="num">Fatte</th><th class="num">Da fare</th><th class="num">Commenti</th><th class="num">Richiami</th></tr></thead><tbody>${
+   SEZ.map(s => { const a = by(s.k); if (!a.length) return ''; const f = a.filter(t => t.fatto).length;
+     return `<tr><td>${esc(s.t)}</td><td class="num">${f}</td><td class="num">${a.length - f}</td><td class="num">${a.filter(t => (t.commento || '').trim()).length}</td><td class="num">${a.filter(t => t.richiamo).length}</td></tr>`; }).join('')
+  }</tbody></table>`;
+}
+
+async function renderCalendario() {
+  $('#chips').innerHTML = ''; $('#rep').innerHTML = ''; $('#proposte').innerHTML = '';
+  $('#list').innerHTML = '<div class="empty">Caricamento…</div>';
+  const { data, error } = await sb.from('tasks').select('id,giorno,sez,origine,nome,commento,esito,richiamo,email')
+    .gte('richiamo', iso(new Date())).order('richiamo').order('giorno', { ascending: false });
+  if (error) { $('#list').innerHTML = '<div class="empty">Errore nel caricamento del calendario</div>'; return; }
+  const visti = new Set(), per = {};
+  for (const t of data) { const k = t.email || t.nome; if (visti.has(k)) continue; visti.add(k); (per[t.richiamo] ??= []).push(t); }
+  const giorni = Object.keys(per).sort();
+  $('#list').innerHTML = giorni.length ? '<div class="cal">' + giorni.map(g => `<h3>${esc(etichetta(daIso(g)))}</h3>` + per[g].map(t =>
+    `<div class="riga"><b>${esc(t.nome)}</b> · ${esc(NOME_SEZ[t.origine || t.sez] || t.sez)}${t.esito ? ' · ' + esc(t.esito) : ''}<div class="meta">${esc(t.commento || 'Nessun commento')} (task del ${esc(etichetta(daIso(t.giorno)))})</div></div>`).join('')).join('') + '</div>'
+    : '<div class="empty">Nessun richiamo in calendario.</div>';
+}
+
+// ---------------------------------------------------------------- dati
+async function carica() {
+  if (vista === 'cal') return renderCalendario();
+  $('#ptext').textContent = 'Caricamento…';
+  const [t, p] = await Promise.all([
+    sb.from('tasks').select('*').eq('giorno', iso(day)),
+    sb.from('commenti_agente').select('*').eq('stato', 'proposta').order('giorno'),
+  ]);
+  if (t.error) { $('#ptext').textContent = 'Errore nel caricamento delle task'; return; }
+  tasks = t.data; proposte = p.error ? [] : p.data;
+  if (!document.activeElement || document.activeElement.tagName !== 'TEXTAREA') render();
+}
+
+async function save(id, campi) {
+  const t = tasks.find(x => x.id === id);
+  const lavoro = ['fatto', 'esito', 'commento', 'richiamo'].some(k => k in campi);
+  const dati = lavoro ? { ...campi, sync: null } : campi;  // ogni modifica va riportata su MyH4C
+  const { data, error } = await sb.from('tasks').update(dati).eq('id', id).select().single();
+  if (error) { toast('Non salvato, riprova'); return false; }
+  Object.assign(t, data);
+  return true;
+}
+
+// ---------------------------------------------------------------- eventi
+$('#list').addEventListener('click', async e => {
+  const b = e.target.closest('button'); if (!b) return;
+  const c = b.closest('.card'); if (!c) return; const id = c.dataset.id; const t = tasks.find(x => x.id === id); if (!t) return;
+  const a = b.dataset.a; const now = new Date().toISOString();
+  if (a === 'copy') { const v = c.querySelector('[data-f=msg]').value; navigator.clipboard.writeText(v).then(() => toast('Testo copiato'), () => toast('Copia non riuscita: seleziona e copia a mano')); return; }
+  if (a === 'done') await save(id, t.fatto ? { fatto: false, fatto_alle: null } : { fatto: true, fatto_alle: now });
+  if (a === 'esito') {
+    const v = t.esito === b.dataset.v ? '' : b.dataset.v; const d = { esito: v, esito_alle: now };
+    if (v === 'Richiamare' && !t.richiamo) { const r = new Date(); r.setDate(r.getDate() + RICHIAMO_DEFAULT_GIORNI); d.richiamo = iso(r); toast('Richiamo tra ' + RICHIAMO_DEFAULT_GIORNI + ' giorni: cambia la data se serve'); }
+    await save(id, d);
+  }
+  if (a === 'ric') { const n = +b.dataset.v; let r = null; if (n) { const x = new Date(); x.setDate(x.getDate() + n); r = iso(x); } await save(id, { richiamo: r }); }
+  render();
+});
+$('#list').addEventListener('change', async e => {
+  if (e.target.dataset.f !== 'richiamo') return; const c = e.target.closest('.card');
+  if (await save(c.dataset.id, { richiamo: e.target.value || null })) render();
+});
+$('#list').addEventListener('input', e => {
+  if (e.target.dataset.f !== 'msg') return; const c = e.target.closest('.card');
+  c.querySelector('.wa').href = waLink(tasks.find(x => x.id === c.dataset.id)?.tel, e.target.value);
+});
+$('#list').addEventListener('focusout', async e => {
+  const f = e.target.dataset && e.target.dataset.f; if (f !== 'msg' && f !== 'commento') return;
+  const c = e.target.closest('.card'); const t = tasks.find(x => x.id === c.dataset.id);
+  if (!t || (t[f] || '') === e.target.value) return;
+  const d = { [f]: e.target.value };
+  if (f === 'commento') {
+    d.commento_alle = new Date().toISOString();
+    const r = !t.richiamo && trovaRichiamo(e.target.value, new Date());
+    if (r) d.richiamo = iso(r);
+  }
+  if (await save(t.id, d)) {
+    if (d.richiamo) toast('Richiamo in calendario: ' + etichetta(daIso(d.richiamo)));
+    else if (f === 'commento') toast('Commento salvato');
+    if (f === 'commento') render();
+  }
+});
+$('#proposte').addEventListener('click', async e => {
+  const b = e.target.closest('button'); if (!b) return; const c = b.closest('.card'); const p = proposte.find(x => x.id === c.dataset.pid); if (!p) return;
+  const stato = b.dataset.a === 'approva' ? 'approvato' : 'rifiutato';
+  const { error } = await sb.from('commenti_agente').update({ stato, testo: c.querySelector('[data-pf=testo]').value, deciso_alle: new Date().toISOString() }).eq('id', p.id);
+  if (error) { toast('Non salvato, riprova'); return; }
+  proposte = proposte.filter(x => x !== p); toast(stato === 'approvato' ? 'Approvato: va su MyH4C stasera' : 'Scartato'); render();
+});
+$('#prev').addEventListener('click', () => { day = new Date(day.getFullYear(), day.getMonth(), day.getDate() - 1); carica(); });
+$('#next').addEventListener('click', () => { day = new Date(day.getFullYear(), day.getMonth(), day.getDate() + 1); carica(); });
+$('#tabs').addEventListener('click', e => {
+  const b = e.target.closest('button[data-v]'); if (!b) return; vista = b.dataset.v;
+  document.querySelectorAll('#tabs button[data-v]').forEach(x => x.classList.toggle('sel', x === b)); render(); carica();
+});
+$('#esci').addEventListener('click', async () => { await sb.auth.signOut(); location.reload(); });
+document.addEventListener('visibilitychange', () => { if (!document.hidden && sb) carica(); });
+
+// ---------------------------------------------------------------- login
+function mostraLogin(msg) {
+  $('#progbox').hidden = true; $('#daybox').hidden = true;
+  $('#list').innerHTML = `<form class="login" id="login"><h2>Accedi a Boost</h2>
+    <p class="meta">${esc(msg || 'Inserisci la tua email: ti mandiamo un link per entrare, senza password.')}</p>
+    <input type="email" id="email" required autocomplete="email" placeholder="nome@esempio.it" aria-label="Email">
+    <button class="btn fx" type="submit">Mandami il link</button></form>`;
+  $('#login').addEventListener('submit', async e => {
+    e.preventDefault();
+    const { error } = await sb.auth.signInWithOtp({ email: $('#email').value.trim(), options: { emailRedirectTo: location.origin + location.pathname } });
+    mostraLogin(error ? 'Invio non riuscito: ' + error.message : 'Controlla la posta e apri il link da questo dispositivo.');
+  });
+}
+
+(async () => {
+  if (!SUPABASE_URL || !SUPABASE_ANON_KEY) { $('#list').innerHTML = '<div class="empty">Pagina non ancora collegata a Supabase: compila SUPABASE_URL e SUPABASE_ANON_KEY in index.html.</div>'; $('#ptext').textContent = 'Non configurata'; return; }
+  sb = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+  const { data: { session } } = await sb.auth.getSession();
+  if (!session) return mostraLogin();
+  $('#tabs').hidden = false;
+  render(); carica();
+})();
+</script>
+</body>
+</html>

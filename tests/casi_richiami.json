@@ -1,0 +1,24 @@
+{
+  "oggi": "2026-12-09",
+  "nota": "oggi è mercoledì 9 dicembre 2026",
+  "casi": [
+    ["la richiamo giovedì", "2026-12-10"],
+    ["da risentire mercoledì", "2026-12-16"],
+    ["la richiamo domani", "2026-12-10"],
+    ["mi fa sapere dopodomani", "2026-12-11"],
+    ["richiamare tra 3 giorni", "2026-12-12"],
+    ["riscrivere fra una settimana", "2026-12-16"],
+    ["chiamare il 15/12", "2026-12-15"],
+    ["risentirci il 5/1", "2027-01-05"],
+    ["la ricontatto il 20 dicembre", "2026-12-20"],
+    ["decide la settimana prossima", "2026-12-14"],
+    ["richiamo a fine mese", "2026-12-31"],
+    ["le scrivo venerdì della prossima settimana", "2026-12-18"],
+    ["ne parla col marito, la richiamo lunedì", "2026-12-14"],
+    ["Ci pensa con le amiche, la richiamo GIOVEDI", "2026-12-10"],
+    ["è venuta giovedì, contenta della lezione", null],
+    ["richiamare il 31/02", null],
+    ["", null],
+    ["iscritta, tutto ok", null]
+  ]
+}

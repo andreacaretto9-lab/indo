@@ -1,0 +1,68 @@
+# Copia in config.yaml e compila. config.yaml NON va in git (contiene email reali).
+myh4c:
+  base_url: "https://myh4c.brooklynfitzone.com/#/"
+  # profilo Chrome dedicato a Boost: il login si fa una volta con `python -m boost login`
+  user_data_dir: "./.chrome-boost"
+  headless: false        # true solo quando tutto è verificato
+  timezone: "Europe/Rome"
+
+club:
+  nome: "Brooklyn Fitboxing Brescia"
+  indirizzo: "Via Triumplina 48"
+  parcheggio: "con due ampi parcheggi"
+  firma: "Chiara"
+  # giorni in cui Chiara NON manda messaggi: le prove del giorno dopo vengono anticipate
+  # (es. con "domenica" il sabato prepara le prove di domenica e lunedì)
+  giorni_senza_reception: []          # es. ["domenica"]
+  posti_per_lezione: null             # DA COMPILARE: capienza di una lezione (serve per dire "ci sono N posti liberi")
+  listino_carnet: {1: 24, 5: 110, 10: 205, 20: 385}   # visto il 9/12 in Preferences → Prices
+
+regole:
+  inattivi_min_giorni: 16
+  inattivi_max_giorni: 30
+  client_soglia_sessioni: 2
+  client_zero_se_allenato_entro_giorni: 30
+  client_ogni_giorni: 3
+  # massimo task al giorno: le eccedenti slittano al giorno dopo (prove e richiami in calendario non slittano mai)
+  tetto_task_giorno: 30
+  # dopo quanti giorni da un percorso chiuso/parcheggiato la stessa persona può ricominciare da capo
+  nuovo_percorso_dopo_giorni: 45
+
+  # Cadenze dei ricontatti. "intervalli" = giorni da aspettare dopo il contatto precedente.
+  # Il primo contatto è il giorno in cui la persona entra nella lista. Finiti gli intervalli
+  # senza risultato, la persona viene "parcheggiata" e non genera più task.
+  # Proposta spiegata in docs/cadenze.md: da rivedere con Andrea.
+  cadenze:
+    followup:   {intervalli: [1, 2, 4], priorita: 2}   # debuttante: giorno prova, +24h, +48h, +7gg dalla prova
+    pagamento:  {intervalli: [2, 5],    priorita: 1}   # subito, +48h, +7gg; poi lo segnala ad Andrea
+    carrello:   {intervalli: [2],       priorita: 3}   # +24h dall'abbandono, poi +48h
+    client:     {intervalli: [7],       priorita: 4}   # subito, +7gg
+    webofferta: {intervalli: [2, 5],    priorita: 5}   # subito, +48h, +7gg
+    inattivo:   {intervalli: [7],       priorita: 6}   # a 16 giorni, poi a ~23; oltre 30 nessun contatto
+  # giorni di attesa quando Chiara segna "Richiamare" senza dire quando
+  richiamo_default_giorni: 2
+
+ai:
+  # Lettura dello storico e messaggi personalizzati con Claude. Se è spento o fallisce, si usano i template.
+  attivo: true
+  modello: "claude-opus-5-5"   # costi e alternative in docs/storico-e-ai.md
+  effort: "low"
+  # chiama Claude solo se la scheda ha commenti o acquisti da leggere (risparmia sulle schede vuote)
+  solo_con_storico: true
+  # la chiave si legge da ANTHROPIC_API_KEY (oppure dal login `ant auth login`), mai scritta qui
+
+whatsapp:
+  # da dove arrivano i messaggi del giorno per l'agente serale (vedi docs/whatsapp.md)
+  fonte: "nessuna"            # nessuna | cartella | supabase
+  cartella: "./whatsapp-inbox"
+  # proposta: i commenti dell'agente aspettano l'ok di Chiara; automatico: vanno subito su MyH4C
+  modalita: "proposta"
+
+escludi_email:
+  - "trainer1@example.com"   # trainer
+  - "trainer2@example.com"   # trainer
+  - "test@example.com"       # account di prova
+
+supabase:
+  url: "https://XXXX.supabase.co"
+  service_key_env: "SUPABASE_SERVICE_KEY"   # la chiave si legge dalla variabile d'ambiente, mai scritta qui

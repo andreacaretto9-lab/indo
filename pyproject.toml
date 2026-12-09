@@ -1,0 +1,14 @@
+[project]
+name = "club-manager-boost"
+version = "0.1.0"
+requires-python = ">=3.10"
+dependencies = ["playwright>=1.47", "requests>=2.31", "PyYAML>=6.0", "anthropic>=2.18"]
+
+[project.optional-dependencies]
+test = ["pytest>=8"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
