@@ -19,7 +19,7 @@ club:
 
 regole:
   inattivi_min_giorni: 16
-  inattivi_max_giorni: 30
+  inattivi_max_giorni: 40   # alzato da 30 a 40 da Andrea il 15/12
   client_soglia_sessioni: 2
   client_zero_se_allenato_entro_giorni: 30
   client_ogni_giorni: 3
@@ -38,7 +38,7 @@ regole:
     carrello:   {intervalli: [2],       priorita: 3}   # +24h dall'abbandono, poi +48h
     client:     {intervalli: [7],       priorita: 4}   # subito, +7gg
     webofferta: {intervalli: [2, 5],    priorita: 5}   # subito, +48h, +7gg
-    inattivo:   {intervalli: [7],       priorita: 6}   # a 16 giorni, poi a ~23; oltre 30 nessun contatto
+    inattivo:   {intervalli: [7],       priorita: 6}   # a 16 giorni, poi a ~23; oltre 40 nessun contatto
   # giorni di attesa quando Chiara segna "Richiamare" senza dire quando
   richiamo_default_giorni: 2
 

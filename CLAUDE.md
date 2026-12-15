@@ -37,7 +37,7 @@ WhatsApp Cloud API (opzionale) → Edge Function whatsapp-webhook → wa_messagg
 1. **Mai cliccare** in MyH4C: la "X" accanto ai partecipanti di una lezione (cancella la prenotazione), "Regala" e "Rimuovi" nella finestra Sessioni, "Rimuovi" sui commenti, "Crea" negli ordini, e qualsiasi pulsante di pagamento. L'automazione legge; scrive **solo** commenti.
 2. Ogni commento si scrive sulla scheda identificata da **id profilo** (`#/fitboxers/<id>`) o, se manca, da **email** (unica). Mai solo per nome: esistono omonimi.
 3. Dopo ogni commento, verificare il toast di conferma e che il commento compaia in Timeline. Se non c'è, segnare la task come fallita, non riprovare all'infinito.
-4. Inattivi da più di 30 giorni: **non si contattano** (decisione di Andrea).
+4. Inattivi da più di 40 giorni: **non si contattano** (decisione di Andrea; era 30, alzato a 40 il 15/12).
 5. I dati personali (telefoni, email, commenti) restano in Supabase con RLS, server UE. Niente log in chiaro su servizi esterni. A Claude (API) va solo il nome di battesimo e la Timeline ripulita da email, telefoni e id (`ai._pulisci_timeline`).
 6. Il browser va lanciato con `timezone_id="Europe/Rome"`: MyH4C mostra le date nel fuso del browser.
 7. Il repository GitHub è **pubblico**: niente dati reali di soci o staff nel codice, nei test o nei documenti (email reali solo in `config.yaml`, che non va in git).

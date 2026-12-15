@@ -15,7 +15,7 @@ i tentativi non funzionano, così le task di un giorno restano gestibili.
 | **Carrello abbandonato** | +24h dall'abbandono | +48h | – | – | parcheggiato | se dopo due messaggi non conclude, non era il momento |
 | **Client** con ≤ 2 sessioni | subito | +7gg | – | – | parcheggiato | è una proposta (abbonamento o carnet), non un'urgenza: si riprende alla lezione successiva |
 | **Web offer** non prenotata | subito | +48h | +7gg | – | parcheggiato | prima ogni mattina finché non prenotava: troppe task e messaggi insistenti per una prova già pagata |
-| **Inattivo** 16-30 giorni | a 16 giorni | +7gg (~23 gg) | – | – | parcheggiato | oltre 30 giorni non si contatta (decisione di Andrea) |
+| **Inattivo** 16-40 giorni | a 16 giorni | +7gg (~23 gg) | – | – | parcheggiato | oltre 40 giorni non si contatta (decisione di Andrea, alzato da 30 il 15/12) |
 | **Prova di domani** | il giorno prima | – | – | – | – | una conferma sola; chi prenota in giornata non riceve niente |
 
 ## Come l'esito cambia il percorso
@@ -51,5 +51,5 @@ perdono: il loro percorso resta scaduto). Ordine di priorità:
 
 - Debuttante: il 1° contatto "entro 3 ore" arriva in lista al mattino ("Manda entro 3 ore" dopo la lezione).
   Per le prove serali vuol dire scrivere a fine turno: va bene a Chiara?
-- Pagamento non riuscito con inattivo > 30 giorni (2 casi il 9/12): oggi la task si crea.
+- Pagamento non riuscito con inattivo > 40 giorni (2 casi il 9/12, con il vecchio limite di 30): oggi la task si crea.
 - Il "segnala ad Andrea" dopo i 3 tentativi sui pagamenti per ora non manda nulla: serve decidere il canale.

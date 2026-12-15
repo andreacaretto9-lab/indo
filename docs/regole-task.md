@@ -6,7 +6,7 @@ Decisioni prese da Andrea fino al 9/12/2026. Dove c'è scritto **aperto**, la de
 
 | Giro | Quando | Cosa produce |
 |---|---|---|
-| morning | ogni giorno alle 07:00 (ora di Roma) | prove di domani, richiami in calendario, follow-up prove, web offer non prenotate, carrelli, pagamenti, inattivi 16-30 giorni |
+| morning | ogni giorno alle 07:00 (ora di Roma) | prove di domani, richiami in calendario, follow-up prove, web offer non prenotate, carrelli, pagamenti, inattivi 16-40 giorni |
 | prove | consigliato anche alle 14:00 | aggiunge le prove di domani prenotate dopo le 7 (senza duplicare) |
 | clients | ogni 3 giorni, insieme al morning | Client con 2 sessioni o meno |
 | evening | ogni giorno alle 21:30 | aggiorna i percorsi, agente WhatsApp, sync su MyH4C |
@@ -51,13 +51,13 @@ Chi ricontattare e quando lo decidono i **percorsi**: vedi `docs/cadenze.md` (ca
 
 ### 6. Pagamenti non andati a buon fine (`pagamento`)
 - Fonte: Ordini → Pagamenti, stato `Non pagato`, mese corrente.
-- **Aperto:** cosa fare se chi non ha pagato è anche inattivo da più di 30 giorni (oggi 2 casi). Regola inattivi direbbe "non toccare", ma c'è un pagamento in sospeso.
+- **Aperto:** cosa fare se chi non ha pagato è anche inattivo da più di 40 giorni (2 casi il 9/12, con la regola dei 30). Regola inattivi direbbe "non toccare", ma c'è un pagamento in sospeso.
 
-### 7. Inattivi 16-30 giorni (`inattivo`)
-- Fonte: Engagement, ultima sessione tra 16 e 30 giorni fa.
+### 7. Inattivi 16-40 giorni (`inattivo`)
+- Fonte: Engagement, ultima sessione tra 16 e 40 giorni fa (limite alzato da 30 a 40 da Andrea il 15/12).
 - Escludere chi ha una prenotazione futura (pannello Fitboxer Detail: `Bookings > 0`). Chi ha una prenotazione **oggi** diventa una task "bentornato".
 - Prima i soci da 1-3 mesi (rischio abbandono più alto).
-- **Oltre 30 giorni: nessuna task.**
+- **Oltre 40 giorni: nessuna task.**
 
 ## Campi di una task
 

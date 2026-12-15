@@ -150,7 +150,7 @@ def bozze_pagamenti_e_carrelli(page: Page, oggi: date, soci_per_nome: dict) -> l
         if o["stato"].lower() != "non pagato":
             continue
         s = soci_per_nome.get(o["fitboxer"].lower(), {})
-        # APERTO (docs/regole-task.md): inattivo > 30 giorni con pagamento non riuscito. Per ora la task si crea.
+        # APERTO (docs/regole-task.md): inattivo > 40 giorni con pagamento non riuscito. Per ora la task si crea.
         out.append(_bozza("pagamento", o["fitboxer"], tel=s.get("tel", ""), email=s.get("email", ""),
                           tag=[f"{o['importo']} · {o['descrizione']}"],
                           contesto=f"Pagamento del {o['quando']} non andato a buon fine.",
